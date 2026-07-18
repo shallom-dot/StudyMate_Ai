@@ -163,7 +163,7 @@ class _AppFormFieldState extends State<AppFormField> {
                 hintText: widget.hintText,
                 hintStyle:
                     widget.hintStyle ??
-                    context.textTheme.s16w400.copyWith(color: AppColors.grey),
+                    context.textTheme.s14w400.copyWith(color: AppColors.grey),
                 errorBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(widget.borderRadius),
                   borderSide:

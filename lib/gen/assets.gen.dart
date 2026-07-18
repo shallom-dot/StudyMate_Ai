@@ -53,11 +53,21 @@ class $AssetsFontsGen {
 class $AssetsImagesGen {
   const $AssetsImagesGen();
 
+  /// File path: assets/images/acrobat.png
+  AssetGenImage get acrobat => const AssetGenImage('assets/images/acrobat.png');
+
   /// File path: assets/images/appLogo.png
   AssetGenImage get appLogo => const AssetGenImage('assets/images/appLogo.png');
 
   /// File path: assets/images/book.png
   AssetGenImage get book => const AssetGenImage('assets/images/book.png');
+
+  /// File path: assets/images/doc.png
+  AssetGenImage get doc => const AssetGenImage('assets/images/doc.png');
+
+  /// File path: assets/images/markdown-icon.png
+  AssetGenImage get markdownIcon =>
+      const AssetGenImage('assets/images/markdown-icon.png');
 
   /// File path: assets/images/onboarding1.jpg
   AssetGenImage get onboarding1 =>
@@ -67,15 +77,43 @@ class $AssetsImagesGen {
   AssetGenImage get openbook =>
       const AssetGenImage('assets/images/openbook.png');
 
+  /// File path: assets/images/power-point.png
+  AssetGenImage get powerPoint =>
+      const AssetGenImage('assets/images/power-point.png');
+
   /// File path: assets/images/qz.png
   AssetGenImage get qz => const AssetGenImage('assets/images/qz.png');
 
+  /// File path: assets/images/text.png
+  AssetGenImage get text => const AssetGenImage('assets/images/text.png');
+
+  /// File path: assets/images/word.png
+  AssetGenImage get word => const AssetGenImage('assets/images/word.png');
+
   /// List of all assets
-  List<AssetGenImage> get values => [appLogo, book, onboarding1, openbook, qz];
+  List<AssetGenImage> get values => [
+    acrobat,
+    appLogo,
+    book,
+    doc,
+    markdownIcon,
+    onboarding1,
+    openbook,
+    powerPoint,
+    qz,
+    text,
+    word,
+  ];
 }
 
 class $AssetsSvgsGen {
   const $AssetsSvgsGen();
+
+  /// File path: assets/svgs/Send 2.svg
+  SvgGenImage get send2 => const SvgGenImage('assets/svgs/Send 2.svg');
+
+  /// File path: assets/svgs/ai.svg
+  SvgGenImage get ai => const SvgGenImage('assets/svgs/ai.svg');
 
   /// File path: assets/svgs/eye.svg
   SvgGenImage get eye => const SvgGenImage('assets/svgs/eye.svg');
@@ -83,17 +121,47 @@ class $AssetsSvgsGen {
   /// File path: assets/svgs/eye_slash.svg
   SvgGenImage get eyeSlash => const SvgGenImage('assets/svgs/eye_slash.svg');
 
+  /// File path: assets/svgs/google_logo.svg
+  SvgGenImage get googleLogo =>
+      const SvgGenImage('assets/svgs/google_logo.svg');
+
   /// File path: assets/svgs/greylock.svg
   SvgGenImage get greylock => const SvgGenImage('assets/svgs/greylock.svg');
+
+  /// File path: assets/svgs/home.svg
+  SvgGenImage get home => const SvgGenImage('assets/svgs/home.svg');
+
+  /// File path: assets/svgs/library.svg
+  SvgGenImage get library => const SvgGenImage('assets/svgs/library.svg');
 
   /// File path: assets/svgs/lock (2).svg
   SvgGenImage get lock2 => const SvgGenImage('assets/svgs/lock (2).svg');
 
+  /// File path: assets/svgs/notification.svg
+  SvgGenImage get notification =>
+      const SvgGenImage('assets/svgs/notification.svg');
+
   /// File path: assets/svgs/person.svg
   SvgGenImage get person => const SvgGenImage('assets/svgs/person.svg');
 
+  /// File path: assets/svgs/search.svg
+  SvgGenImage get search => const SvgGenImage('assets/svgs/search.svg');
+
   /// List of all assets
-  List<SvgGenImage> get values => [eye, eyeSlash, greylock, lock2, person];
+  List<SvgGenImage> get values => [
+    send2,
+    ai,
+    eye,
+    eyeSlash,
+    googleLogo,
+    greylock,
+    home,
+    library,
+    lock2,
+    notification,
+    person,
+    search,
+  ];
 }
 
 class Assets {

@@ -58,7 +58,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ),
               ),
-              20.verticalSpace,
+              30.verticalSpace,
               AppFormField(
                 backgroundColor: AppColors.white,
                 prefixIcon: Padding(
@@ -109,22 +109,97 @@ class _LoginScreenState extends State<LoginScreen> {
                 keyboardType: TextInputType.visiblePassword,
                 textInputAction: TextInputAction.next,
               ),
-              Align(
-                alignment: Alignment.centerRight,
-                child: Text(
-                  'Forgot Password?',
-                  style: context.textTheme.s14w600.copyWith(
-                    color: AppColors.primary,
+              GestureDetector(
+                onTap: () {},
+                child: Align(
+                  alignment: Alignment.centerRight,
+                  child: Text(
+                    'Forgot Password?',
+                    style: context.textTheme.s14w600.copyWith(
+                      color: AppColors.primary,
+                    ),
                   ),
                 ),
               ),
-              16.verticalSpace,
-               AppButton(
+              24.verticalSpace,
+              AppButton(
                 text: 'Login',
                 backgroundColor: AppColors.primary,
                 onPressed: () {
-                  context.pushNamed(AppRouter.login);
+                context.pushReplacementNamed(AppRouter.home);
                 },
+              ),
+              24.verticalSpace,
+              Align(
+                alignment: Alignment.center,
+                child: Text(
+                  'or continue with',
+                  style: context.textTheme.s14w500.copyWith(
+                    color: AppColors.grey,
+                  ),
+                ),
+              ),
+              24.verticalSpace,
+              Row(
+                children: [
+                  Expanded(
+                    child: AppButton(
+                      text: 'Google',
+                      backgroundColor: Colors.transparent,
+                      foregroundColor: AppColors.primaryText,
+                      borderColor: AppColors.borderLine,
+                      leading: AppSvgIcon(
+                        path: Assets.svgs.googleLogo.path,
+                        width: 30.w,
+                        height: 30.h,
+                      ),
+                      onPressed: () {},
+                    ),
+                  ),
+
+                  8.horizontalSpace,
+
+                  Expanded(
+                    child: AppButton(
+                      text: 'Apple',
+                      backgroundColor: Colors.transparent,
+                      foregroundColor: AppColors.primaryText,
+                      borderColor: AppColors.borderLine,
+                      leading: Icon(
+                        Icons.apple,
+                        color: Colors.black,
+                        size: 35.h,
+                      ),
+                      onPressed: () {},
+                    ),
+                  ),
+                ],
+              ),
+            50.verticalSpace,
+              Center(
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      "Don't have an account?",
+                      style: context.textTheme.s14w500.copyWith(
+                        color: AppColors.grey,
+                      ),
+                    ),
+
+                    4.horizontalSpace,
+
+                    GestureDetector(
+                      onTap: () {},
+                      child: Text(
+                        'Sign Up',
+                        style: context.textTheme.s14w600.copyWith(
+                          color: AppColors.primary,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ],
           ),

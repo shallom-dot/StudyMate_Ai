@@ -3,7 +3,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:studymate_ai/config/extensions/texttheme_extension.dart';
 import 'package:studymate_ai/config/utils/colors.dart';
 import 'package:studymate_ai/features/dashboard/Library/models/recent_notes_model.dart';
-import 'package:studymate_ai/features/widgets/app_svg_icon.dart';
 
 class RecentNoteCard extends StatelessWidget {
   const RecentNoteCard({super.key, required this.note});
@@ -25,7 +24,7 @@ class RecentNoteCard extends StatelessWidget {
 
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(.02),
+              color: Colors.black.withValues(alpha: .02),
               blurRadius: 10,
               offset: const Offset(0, 3),
             ),

@@ -147,6 +147,9 @@ class $AssetsSvgsGen {
   /// File path: assets/svgs/search.svg
   SvgGenImage get search => const SvgGenImage('assets/svgs/search.svg');
 
+  /// File path: assets/svgs/sparkles.svg
+  SvgGenImage get sparkles => const SvgGenImage('assets/svgs/sparkles.svg');
+
   /// List of all assets
   List<SvgGenImage> get values => [
     send2,
@@ -161,6 +164,7 @@ class $AssetsSvgsGen {
     notification,
     person,
     search,
+    sparkles,
   ];
 }
 

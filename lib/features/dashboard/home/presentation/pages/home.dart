@@ -6,9 +6,9 @@ import 'package:studymate_ai/config/router/router.dart';
 import 'package:studymate_ai/config/utils/colors.dart';
 import 'package:studymate_ai/features/dashboard/Library/models/recent_notes_model.dart';
 import 'package:studymate_ai/features/dashboard/Library/widgets/recent_notes_section.dart';
-import 'package:studymate_ai/features/dashboard/widgets/upload_new_note.dart';
-import 'package:studymate_ai/features/widgets/app_svg_icon.dart';
-import 'package:studymate_ai/features/widgets/app_textfield.dart';
+import 'package:studymate_ai/features/dashboard/home/presentation/widgets/upload_new_note.dart';
+import 'package:studymate_ai/features/general_widgets/app_svg_icon.dart';
+import 'package:studymate_ai/features/general_widgets/app_textfield.dart';
 import 'package:studymate_ai/gen/assets.gen.dart';
 
 class HomeScreen extends StatefulWidget {

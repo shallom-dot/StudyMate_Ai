@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:studymate_ai/config/utils/colors.dart';
 
 class AppButton extends StatefulWidget {
   const AppButton({
@@ -12,7 +13,7 @@ class AppButton extends StatefulWidget {
     this.height = 52,
     this.width = double.infinity,
     this.borderRadius = 12,
-    this.backgroundColor = Colors.blue,
+    this.backgroundColor = AppColors.primaryDark1,
     this.foregroundColor = Colors.white,
     this.borderColor = Colors.transparent,
     this.disabledBackgroundColor = const Color(0xFFE5E7EB),

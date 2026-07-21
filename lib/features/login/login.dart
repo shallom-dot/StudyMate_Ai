@@ -4,9 +4,9 @@ import 'package:studymate_ai/config/extensions/navigation_extension.dart';
 import 'package:studymate_ai/config/extensions/texttheme_extension.dart';
 import 'package:studymate_ai/config/router/router.dart';
 import 'package:studymate_ai/config/utils/colors.dart';
-import 'package:studymate_ai/features/widgets/app_button.dart';
-import 'package:studymate_ai/features/widgets/app_svg_icon.dart';
-import 'package:studymate_ai/features/widgets/app_textfield.dart';
+import 'package:studymate_ai/features/general_widgets/app_button.dart';
+import 'package:studymate_ai/features/general_widgets/app_svg_icon.dart';
+import 'package:studymate_ai/features/general_widgets/app_textfield.dart';
 import 'package:studymate_ai/gen/assets.gen.dart';
 
 class LoginScreen extends StatefulWidget {

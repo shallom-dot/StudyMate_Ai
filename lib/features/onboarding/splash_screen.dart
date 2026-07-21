@@ -4,8 +4,8 @@ import 'package:studymate_ai/config/extensions/navigation_extension.dart';
 import 'package:studymate_ai/config/extensions/texttheme_extension.dart';
 import 'package:studymate_ai/config/router/router.dart';
 import 'package:studymate_ai/config/utils/colors.dart';
-import 'package:studymate_ai/features/widgets/arc_painter.dart';
-import 'package:studymate_ai/features/widgets/twinkle_star.dart';
+import 'package:studymate_ai/features/general_widgets/arc_painter.dart';
+import 'package:studymate_ai/features/general_widgets/twinkle_star.dart';
 import 'package:studymate_ai/gen/assets.gen.dart';
 
 class SplashScreen extends StatefulWidget {

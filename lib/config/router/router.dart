@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:studymate_ai/features/dashboard/Library/pages/library.dart';
 import 'package:studymate_ai/features/dashboard/ai/ai_screen.dart';
 import 'package:studymate_ai/features/dashboard/bottomNav/main_screen.dart';
-import 'package:studymate_ai/features/dashboard/home/upload_lecture_note.dart';
+import 'package:studymate_ai/features/dashboard/home/presentation/pages/upload_lecture_note.dart';
 import 'package:studymate_ai/features/dashboard/profile/profile.dart';
 import 'package:studymate_ai/features/login/login.dart';
 import 'package:studymate_ai/features/onboarding/onboarding.dart';

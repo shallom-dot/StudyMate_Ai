@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:studymate_ai/config/extensions/texttheme_extension.dart';
 import 'package:studymate_ai/config/utils/colors.dart';
-import 'package:studymate_ai/features/widgets/app_svg_icon.dart';
+import 'package:studymate_ai/features/general_widgets/app_svg_icon.dart';
 import 'package:studymate_ai/gen/assets.gen.dart';
 
 class UploadNoteCard extends StatelessWidget {

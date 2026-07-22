@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:studymate_ai/features/dashboard/Library/pages/library.dart';
-import 'package:studymate_ai/features/dashboard/ai/ai_screen.dart';
+import 'package:studymate_ai/features/dashboard/ai/presentations/pages/ai_screen.dart';
 import 'package:studymate_ai/features/dashboard/bottomNav/studymate_bottomnav.dart';
 import 'package:studymate_ai/features/dashboard/home/presentation/pages/home.dart';
 import 'package:studymate_ai/features/dashboard/profile/profile.dart';
@@ -18,7 +18,7 @@ class _MainScreenState extends State<MainScreen> {
   final pages = const [
     HomeScreen(),
     LibraryScreen(),
-    AiScreen(),
+    AIScreen(),
     ProfileScreen(),
   ];
 

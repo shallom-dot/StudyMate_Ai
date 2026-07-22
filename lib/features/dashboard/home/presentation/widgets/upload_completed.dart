@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:studymate_ai/config/extensions/texttheme_extension.dart';
 import 'package:studymate_ai/config/utils/colors.dart';
+import 'package:studymate_ai/features/dashboard/ai/presentations/pages/processing_screen.dart';
 import 'package:studymate_ai/features/dashboard/home/presentation/widgets/upload_file_card.dart';
 import 'package:studymate_ai/features/general_widgets/app_button.dart';
 
@@ -28,26 +29,18 @@ class UploadCompletedCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.white,
         borderRadius: BorderRadius.circular(16.r),
-      
       ),
       child: Column(
         children: [
           CircleAvatar(
             radius: 28.r,
             backgroundColor: Colors.green.withValues(alpha: .12),
-            child: Icon(
-              Icons.check_circle,
-              color: Colors.green,
-              size: 30.sp,
-            ),
+            child: Icon(Icons.check_circle, color: Colors.green, size: 30.sp),
           ),
 
           SizedBox(height: 16.h),
 
-          Text(
-            "Upload Successful",
-            style: context.textTheme.s18w600,
-          ),
+          Text("Upload Successful", style: context.textTheme.s18w600),
 
           SizedBox(height: 8.h),
 
@@ -67,8 +60,21 @@ class UploadCompletedCard extends StatelessWidget {
 
           AppButton(
             text: "Generate Summary",
-            onPressed: onGenerateSummary,
-          ),
+            onPressed: () {
+           Navigator.push(
+  context,
+  MaterialPageRoute(
+    builder: (_) => ProcessingScreen(
+      file: file,
+    ),
+  ),
+);
+            }
+        
+    ),
+            
+          
+        
 
           SizedBox(height: 12.h),
 

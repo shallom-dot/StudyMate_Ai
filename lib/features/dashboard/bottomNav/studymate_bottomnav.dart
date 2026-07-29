@@ -46,17 +46,12 @@ class StudyMateBottomNav extends StatelessWidget {
             selected: currentIndex == 1,
             onTap: () => onTap(1),
           ),
-          _NavItem(
-            label: 'AI Tutor',
-            iconPath: Assets.svgs.ai.path,
-            selected: currentIndex == 2,
-            onTap: () => onTap(2),
-          ),
+         
           _NavItem(
             label: 'Profile',
             iconPath: Assets.svgs.person.path,
-            selected: currentIndex == 3,
-            onTap: () => onTap(3),
+            selected: currentIndex == 2,
+            onTap: () => onTap(2),
           ),
         ],
       ),

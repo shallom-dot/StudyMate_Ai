@@ -1,10 +1,11 @@
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:studymate_ai/config/extensions/navigation_extension.dart';
 
 import 'package:studymate_ai/config/extensions/texttheme_extension.dart';
+import 'package:studymate_ai/config/router/router.dart';
 import 'package:studymate_ai/config/utils/colors.dart';
-import 'package:studymate_ai/features/dashboard/ai/presentations/pages/processing_screen.dart';
 import 'package:studymate_ai/features/dashboard/home/presentation/widgets/upload_file_card.dart';
 import 'package:studymate_ai/features/general_widgets/app_button.dart';
 
@@ -59,18 +60,13 @@ class UploadCompletedCard extends StatelessWidget {
           SizedBox(height: 24.h),
 
           AppButton(
-            text: "Generate Summary",
-            onPressed: () {
-           Navigator.push(
-  context,
-  MaterialPageRoute(
-    builder: (_) => ProcessingScreen(
-      file: file,
-    ),
-  ),
-);
-            }
-        
+  text: "Generate Summary",
+  onPressed: () {
+    context.pushNamed(
+      AppRouter.processingScreen,
+      arguments: file,
+    );
+  },   
     ),
             
           

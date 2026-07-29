@@ -154,7 +154,8 @@ class UploadDropZone extends StatelessWidget {
             SizedBox(width: 12.w),
 
             Expanded(
-              child: AppButton(text: "Upload", onPressed: onContinue),
+              child: AppButton(text: "Upload",
+               onPressed: onContinue),
             ),
           ],
         ),

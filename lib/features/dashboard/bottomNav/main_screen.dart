@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:studymate_ai/features/dashboard/Library/pages/library.dart';
-import 'package:studymate_ai/features/dashboard/ai/presentations/pages/ai_screen.dart';
 import 'package:studymate_ai/features/dashboard/bottomNav/studymate_bottomnav.dart';
 import 'package:studymate_ai/features/dashboard/home/presentation/pages/home.dart';
 import 'package:studymate_ai/features/dashboard/profile/profile.dart';
@@ -15,11 +14,10 @@ class MainScreen extends StatefulWidget {
 class _MainScreenState extends State<MainScreen> {
   int currentIndex = 0;
 
-  final pages = const [
-    HomeScreen(),
-    LibraryScreen(),
-    AIScreen(),
-    ProfileScreen(),
+  final pages = [
+    const HomeScreen(),
+    const LibraryScreen(),
+    const ProfileScreen(),
   ];
 
   @override

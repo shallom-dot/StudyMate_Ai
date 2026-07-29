@@ -3,21 +3,53 @@ import 'dart:async';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:studymate_ai/config/extensions/navigation_extension.dart';
 
 import 'package:studymate_ai/config/extensions/texttheme_extension.dart';
+import 'package:studymate_ai/config/router/router.dart';
 import 'package:studymate_ai/config/utils/colors.dart';
+import 'package:studymate_ai/features/dashboard/ai/presentations/arguements/summary_screen_args.dart';
+import 'package:studymate_ai/features/dashboard/ai/presentations/models/note_analysis_model.dart';
 import 'package:studymate_ai/features/dashboard/ai/presentations/models/processing_step_model.dart';
-import 'package:studymate_ai/features/dashboard/ai/presentations/pages/summary_screen.dart';
 import 'package:studymate_ai/features/dashboard/ai/presentations/widgets/processing_step_tile.dart';
-import 'package:studymate_ai/features/general_widgets/app_bar.dart';
 
 class ProcessingScreen extends StatefulWidget {
-  const ProcessingScreen({
+ const ProcessingScreen({
     super.key,
     required this.file,
   });
 
   final PlatformFile file;
+//   final summary = SummaryModel(
+//   summary:
+//       "Data structures are specialized ways of organizing and storing data efficiently. They improve the performance of algorithms and make software easier to maintain.",
+
+//   keyPoints: const [
+//     "Data structures organize data efficiently.",
+//     "Arrays store elements sequentially in memory.",
+//     "Linked lists allow dynamic memory allocation.",
+//     "Trees are useful for searching and sorting.",
+//     "Graphs represent relationships between objects.",
+//   ],
+
+//   definitions: const [
+//     DefinitionModel(
+//       title: "Array",
+//       description:
+//           "A collection of elements stored in contiguous memory locations.",
+//     ),
+//     DefinitionModel(
+//       title: "Stack",
+//       description:
+//           "A linear data structure that follows the Last-In First-Out (LIFO) principle.",
+//     ),
+//     DefinitionModel(
+//       title: "Queue",
+//       description:
+//           "A linear data structure that follows the First-In First-Out (FIFO) principle.",
+//     ),
+//   ],
+// );
 
   @override
   State<ProcessingScreen> createState() => _ProcessingScreenState();
@@ -80,12 +112,11 @@ class _ProcessingScreenState extends State<ProcessingScreen> {
 
     if (!mounted) return;
 
-   Navigator.pushReplacement(
-  context,
-  MaterialPageRoute(
-    builder: (_) => SummaryScreen(
-      file: widget.file,
-    ),
+ context.pushReplacementNamed(
+  AppRouter.summaryScreen,
+  arguments: SummaryScreenArgs(
+    file: widget.file,
+    summary: NoteAnalysisModel.dummy.summary,
   ),
 );
     
@@ -96,19 +127,12 @@ class _ProcessingScreenState extends State<ProcessingScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
-
-      appBar: const AppCustomAppBar(
-        title: "StudyMate AI",
-        showBackButton: false,
-      ),
-
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.all(24.w),
           child: Column(
             children: [
               const Spacer(),
-
               Container(
                 width: 84.w,
                 height: 84.w,
@@ -119,28 +143,28 @@ class _ProcessingScreenState extends State<ProcessingScreen> {
                 child: Icon(
                   Icons.auto_awesome_rounded,
                   color: AppColors.primary,
-                  size: 42.sp,
+                  size: 60.sp,
                 ),
               ),
 
-              SizedBox(height: 28.h),
+              28.verticalSpace,
 
               Text(
                 "Generating Summary",
                 style: context.textTheme.s22w600,
               ),
 
-              SizedBox(height: 10.h),
+            10.verticalSpace,
 
               Text(
                 "StudyMate AI is analyzing your lecture note.",
                 textAlign: TextAlign.center,
                 style: context.textTheme.s14w400.copyWith(
-                  color: AppColors.secondaryText,
+                  color: AppColors.primaryText,
                 ),
               ),
 
-              SizedBox(height: 48.h),
+              48.verticalSpace,
 
               Container(
                 padding: EdgeInsets.all(20.w),

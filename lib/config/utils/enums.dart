@@ -4,3 +4,8 @@ enum UploadState {
   uploading,
   completed,
 }
+enum MessageSender {
+  user,
+  ai,
+}
+

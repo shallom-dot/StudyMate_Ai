@@ -30,18 +30,15 @@ class AppCustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       centerTitle: true,
 
       leading: showBackButton
-          ? Padding(
-              padding: EdgeInsets.only(left: 16.w),
-              child: IconButton(
-                onPressed:
-                    onBackPressed ?? () => context.pop(),
-                icon:  Icon(
-                  size: 20.h,
-                  Icons.arrow_back_ios_new_rounded,
-                  color: AppColors.primaryText,
-                ),
-              ),
-            )
+          ? IconButton(
+            onPressed:
+                onBackPressed ?? () => context.pop(),
+            icon:  Icon(
+              size: 20.h,
+              Icons.arrow_back_ios_new_rounded,
+              color: AppColors.primaryText,
+            ),
+          )
           : null,
 
       title: Text(

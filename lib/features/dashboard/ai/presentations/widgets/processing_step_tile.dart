@@ -4,12 +4,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:studymate_ai/config/extensions/texttheme_extension.dart';
 import 'package:studymate_ai/config/utils/colors.dart';
 import 'package:studymate_ai/features/dashboard/ai/presentations/models/processing_step_model.dart';
+import 'package:studymate_ai/features/general_widgets/app_svg_icon.dart';
+import 'package:studymate_ai/gen/assets.gen.dart';
 
 class ProcessingStepTile extends StatelessWidget {
-  const ProcessingStepTile({
-    super.key,
-    required this.step,
-  });
+  const ProcessingStepTile({super.key, required this.step});
 
   final ProcessingStepModel step;
 
@@ -20,12 +19,8 @@ class ProcessingStepTile extends StatelessWidget {
     if (step.completed) {
       leading = CircleAvatar(
         radius: 12.r,
-        backgroundColor: Colors.green,
-        child: Icon(
-          Icons.check,
-          color: Colors.white,
-          size: 14.sp,
-        ),
+        backgroundColor: AppColors.success,
+        child: AppSvgIcon(path: Assets.svgs.whiteTick.path),
       );
     } else if (step.active) {
       leading = SizedBox(
@@ -49,23 +44,22 @@ class ProcessingStepTile extends StatelessWidget {
         children: [
           leading,
 
-          SizedBox(width: 14.w),
+          14.horizontalSpace,
 
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  step.title,
-                  style: context.textTheme.s15w600,
-                ),
+                Text(step.title, style: context.textTheme.s16w500),
 
-                SizedBox(height: 2.h),
+                4.verticalSpace,
 
                 Text(
                   step.description,
-                  style: context.textTheme.s13w400.copyWith(
-                    color: AppColors.secondaryText,
+                  style: context.textTheme.s12w400.copyWith(
+                    color: AppColors.primaryText,
+                    height: 1.5,
+                    letterSpacing: 0
                   ),
                 ),
               ],

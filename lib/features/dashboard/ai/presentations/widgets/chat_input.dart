@@ -18,8 +18,12 @@ class ChatInput extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 16.h),
         decoration: BoxDecoration(
-          color: AppColors.white,
-          border: Border(top: BorderSide(color: AppColors.border)),
+          color: Theme.of(context).colorScheme.surface,
+          border: Border(
+            top: BorderSide(
+              color: Theme.of(context).colorScheme.outlineVariant,
+            ),
+          ),
         ),
         child: Row(
           children: [
@@ -32,10 +36,10 @@ class ChatInput extends StatelessWidget {
                 decoration: InputDecoration(
                   hintText: "Ask anything about this note...",
                   hintStyle: context.textTheme.s14w400.copyWith(
-                    color: AppColors.secondaryText,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
                   filled: true,
-                  fillColor: AppColors.background,
+                  fillColor: Theme.of(context).colorScheme.surfaceContainerHighest,
                   contentPadding: EdgeInsets.symmetric(
                     horizontal: 18.w,
                     vertical: 16.h,

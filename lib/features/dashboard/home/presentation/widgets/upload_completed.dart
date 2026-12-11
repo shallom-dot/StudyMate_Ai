@@ -28,7 +28,7 @@ class UploadCompletedCard extends StatelessWidget {
       margin: EdgeInsets.only(top: 24.h),
       padding: EdgeInsets.all(20.w),
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(16.r),
       ),
       child: Column(
@@ -49,7 +49,7 @@ class UploadCompletedCard extends StatelessWidget {
             "Your lecture note is ready for summarization.",
             textAlign: TextAlign.center,
             style: context.textTheme.s14w400.copyWith(
-              color: AppColors.secondaryText,
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
             ),
           ),
 
@@ -77,7 +77,7 @@ class UploadCompletedCard extends StatelessWidget {
           AppButton(
             text: "Upload Another",
             onPressed: onUploadAnother,
-            backgroundColor: AppColors.white,
+            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
             foregroundColor: AppColors.primary,
             borderColor: AppColors.primary,
           ),

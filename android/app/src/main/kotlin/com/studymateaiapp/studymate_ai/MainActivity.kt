@@ -1,4 +1,4 @@
-package com.example.studymate_ai
+package com.studymateaiapp.studymate_ai
 
 import io.flutter.embedding.android.FlutterActivity
 

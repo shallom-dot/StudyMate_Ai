@@ -8,6 +8,7 @@ import 'package:studymate_ai/config/utils/colors.dart';
 import 'package:studymate_ai/features/dashboard/ai/presentations/models/quiz_model.dart';
 
 import 'package:studymate_ai/features/general_widgets/app_bar.dart';
+import 'package:studymate_ai/features/general_widgets/markdown_text.dart';
 
 class ReviewAnswersScreen extends StatelessWidget {
   const ReviewAnswersScreen({
@@ -26,7 +27,7 @@ class ReviewAnswersScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
 
       appBar: AppCustomAppBar(
         title: file.name.split('.').first,
@@ -78,8 +79,8 @@ class ReviewAnswersScreen extends StatelessWidget {
 
                 12.verticalSpace,
 
-                Text(
-                  question.question,
+                MarkdownText(
+                  data: question.question,
                   style: context.textTheme.s18w600,
                 ),
 
@@ -92,8 +93,8 @@ class ReviewAnswersScreen extends StatelessWidget {
 
                 8.verticalSpace,
 
-                Text(
-                  selected == null
+                MarkdownText(
+                  data: selected == null
                       ? "Not answered"
                       : question.options[selected],
 
@@ -113,8 +114,8 @@ class ReviewAnswersScreen extends StatelessWidget {
 
                 8.verticalSpace,
 
-                Text(
-                  question.options[correct],
+                MarkdownText(
+                  data: question.options[correct],
                   style: context.textTheme.s15w600.copyWith(
                     color: Colors.green,
                   ),
@@ -129,8 +130,8 @@ class ReviewAnswersScreen extends StatelessWidget {
 
                 8.verticalSpace,
 
-                Text(
-  question.explanation ?? 'No explanation available.',
+                MarkdownText(
+  data: question.explanation ?? 'No explanation available.',
   style: context.textTheme.s15w400.copyWith(
     height: 1.6,
   ),

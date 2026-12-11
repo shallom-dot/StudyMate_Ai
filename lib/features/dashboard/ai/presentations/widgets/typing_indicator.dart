@@ -86,7 +86,7 @@ class _TypingIndicatorState
               vertical: 16.h,
             ),
             decoration: BoxDecoration(
-              color: AppColors.background,
+              color: Theme.of(context).colorScheme.surfaceContainerHighest,
               borderRadius: BorderRadius.circular(18.r),
             ),
             child: Row(

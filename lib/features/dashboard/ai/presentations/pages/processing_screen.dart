@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:studymate_ai/config/extensions/navigation_extension.dart';
 
@@ -11,51 +12,26 @@ import 'package:studymate_ai/config/utils/colors.dart';
 import 'package:studymate_ai/features/dashboard/ai/presentations/arguements/summary_screen_args.dart';
 import 'package:studymate_ai/features/dashboard/ai/presentations/models/note_analysis_model.dart';
 import 'package:studymate_ai/features/dashboard/ai/presentations/models/processing_step_model.dart';
+import 'package:studymate_ai/features/dashboard/ai/presentations/models/quiz_model.dart';
+import 'package:studymate_ai/features/dashboard/ai/presentations/providers/quiz_providers.dart';
 import 'package:studymate_ai/features/dashboard/ai/presentations/widgets/processing_step_tile.dart';
+import 'package:studymate_ai/features/services/ai_service/gemini_service.dart';
+import 'package:studymate_ai/features/dashboard/ai/presentations/models/sumarry_model.dart';
 
-class ProcessingScreen extends StatefulWidget {
+class ProcessingScreen extends ConsumerStatefulWidget {
  const ProcessingScreen({
     super.key,
     required this.file,
   });
 
   final PlatformFile file;
-//   final summary = SummaryModel(
-//   summary:
-//       "Data structures are specialized ways of organizing and storing data efficiently. They improve the performance of algorithms and make software easier to maintain.",
 
-//   keyPoints: const [
-//     "Data structures organize data efficiently.",
-//     "Arrays store elements sequentially in memory.",
-//     "Linked lists allow dynamic memory allocation.",
-//     "Trees are useful for searching and sorting.",
-//     "Graphs represent relationships between objects.",
-//   ],
-
-//   definitions: const [
-//     DefinitionModel(
-//       title: "Array",
-//       description:
-//           "A collection of elements stored in contiguous memory locations.",
-//     ),
-//     DefinitionModel(
-//       title: "Stack",
-//       description:
-//           "A linear data structure that follows the Last-In First-Out (LIFO) principle.",
-//     ),
-//     DefinitionModel(
-//       title: "Queue",
-//       description:
-//           "A linear data structure that follows the First-In First-Out (FIFO) principle.",
-//     ),
-//   ],
-// );
 
   @override
-  State<ProcessingScreen> createState() => _ProcessingScreenState();
+  ConsumerState<ProcessingScreen> createState() => _ProcessingScreenState();
 }
 
-class _ProcessingScreenState extends State<ProcessingScreen> {
+class _ProcessingScreenState extends ConsumerState<ProcessingScreen> {
   late List<ProcessingStepModel> _steps;
 
   @override
@@ -85,48 +61,121 @@ class _ProcessingScreenState extends State<ProcessingScreen> {
       ),
     ];
 
-    _startProcessing();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        unawaited(_startProcessing());
+      }
+    });
   }
 
-  Future<void> _startProcessing() async {
-    for (int i = 0; i < _steps.length; i++) {
-      await Future.delayed(const Duration(seconds: 1));
 
+
+Future<void> _generateStudyMaterialsInBackground({
+  required GeminiService service,
+  required SummaryModel summary,
+  required StateController<NoteAnalysisModel?> analysisNotifier,
+  required StateController<bool> loadingNotifier,
+  required StateController<String?> errorNotifier,
+}) async {
+  try {
+    final materials = await service.generateStudyMaterials(widget.file);
+    analysisNotifier.state = NoteAnalysisModel(
+      summary: summary,
+      quiz: materials.quiz,
+      flashcards: materials.flashcards,
+    );
+  } catch (error) {
+    debugPrint('Study materials failed: $error');
+    errorNotifier.state = error.toString();
+  } finally {
+    loadingNotifier.state = false;
+  }
+}
+
+Future<void> _startProcessing() async {
+  final service = GeminiService();
+  final analysisNotifier = ref.read(noteAnalysisProvider.notifier);
+  final loadingNotifier = ref.read(studyMaterialsLoadingProvider.notifier);
+  final errorNotifier = ref.read(studyMaterialsErrorProvider.notifier);
+
+  analysisNotifier.state = null;
+  loadingNotifier.state = true;
+  errorNotifier.state = null;
+
+  final summaryFuture = service.summarize(widget.file);
+  summaryFuture.ignore();
+
+  try {
+    for (int i = 0; i < _steps.length; i++) {
+      await Future.delayed(const Duration(milliseconds: 600));
       if (!mounted) return;
 
-      setState(() {
-        _steps[i] = _steps[i].copyWith(
-          completed: true,
-          active: false,
-        );
+      // Hold the "Generating Summary" step until the summary is ready.
+      if (i == _steps.length - 2) {
+        await summaryFuture;
+        if (!mounted) return;
+      }
 
+      setState(() {
+        _steps[i] = _steps[i].copyWith(completed: true, active: false);
         if (i + 1 < _steps.length) {
-          _steps[i + 1] = _steps[i + 1].copyWith(
-            active: true,
-          );
+          _steps[i + 1] = _steps[i + 1].copyWith(active: true);
         }
       });
     }
 
-    await Future.delayed(const Duration(milliseconds: 700));
+    final summary = await summaryFuture;
+
+    // Only set a placeholder if the full result hasn't landed already.
+    analysisNotifier.state ??= NoteAnalysisModel(
+      summary: summary,
+      quiz: const QuizModel(questions: []),
+      flashcards: const [],
+    );
+
+    unawaited(_generateStudyMaterialsInBackground(
+      service: service,
+      summary: summary,
+      analysisNotifier: analysisNotifier,
+      loadingNotifier: loadingNotifier,
+      errorNotifier: errorNotifier,
+    ));
 
     if (!mounted) return;
 
- context.pushReplacementNamed(
-  AppRouter.summaryScreen,
-  arguments: SummaryScreenArgs(
-    file: widget.file,
-    summary: NoteAnalysisModel.dummy.summary,
-  ),
-);
-    
-  
+    context.pushReplacementNamed(
+      AppRouter.summaryScreen,
+      arguments: SummaryScreenArgs(file: widget.file, summary: summary),
+    );
+  } catch (error) {
+    loadingNotifier.state = false;
+    if (!mounted) return;
+
+    final errorMessage = error.toString().toLowerCase();
+    final message = errorMessage.contains('wi-fi-only')
+        ? 'Wi-Fi-only is enabled. Connect to Wi-Fi or turn off Download on Wi-Fi, then retry.'
+        : errorMessage.contains('free_tier') ||
+            errorMessage.contains('429') ||
+            errorMessage.contains('resource_exhausted') ||
+            errorMessage.contains('quota exceeded') ||
+            errorMessage.contains('rate limit')
+        ? 'Gemini reached its free request limit. Wait about 20 seconds and try again.'
+        : errorMessage.contains('503') ||
+            errorMessage.contains('overloaded') ||
+            errorMessage.contains('unavailable')
+        ? 'The AI service is busy right now. Please try again in a moment.'
+        : errorMessage.contains('timeoutexception')
+            ? 'This is taking too long. Please try again.'
+            : 'Could not analyze note: $error';
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+    context.pop();
   }
+}
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.all(24.w),
@@ -160,7 +209,7 @@ class _ProcessingScreenState extends State<ProcessingScreen> {
                 "StudyMate AI is analyzing your lecture note.",
                 textAlign: TextAlign.center,
                 style: context.textTheme.s14w400.copyWith(
-                  color: AppColors.primaryText,
+                  color: Theme.of(context).colorScheme.onSurface,
                 ),
               ),
 

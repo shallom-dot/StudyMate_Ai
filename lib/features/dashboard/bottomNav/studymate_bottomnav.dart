@@ -21,7 +21,7 @@ class StudyMateBottomNav extends StatelessWidget {
       margin: EdgeInsets.fromLTRB(16.w, 0, 16.w, 16.h),
       padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(28.r),
         boxShadow: [
           BoxShadow(
@@ -99,7 +99,9 @@ class _NavItem extends StatelessWidget {
               path: iconPath,
               width: 22.w,
               height: 22.h,
-              color: selected ? primary : AppColors.grey,
+              color: selected
+                  ? primary
+                  : Theme.of(context).colorScheme.onSurfaceVariant,
             ),
             AnimatedSize(
               duration: const Duration(milliseconds: 220),

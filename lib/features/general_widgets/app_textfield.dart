@@ -163,7 +163,7 @@ class _AppFormFieldState extends State<AppFormField> {
                 hintText: widget.hintText,
                 hintStyle:
                     widget.hintStyle ??
-                    context.textTheme.s14w400.copyWith(color: AppColors.grey),
+                    context.textTheme.s14w400.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
                 errorBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(widget.borderRadius),
                   borderSide:
@@ -179,28 +179,28 @@ class _AppFormFieldState extends State<AppFormField> {
                 disabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(widget.borderRadius),
                   borderSide: BorderSide(
-                    color: AppColors.borderLine,
+                    color: Theme.of(context).colorScheme.outlineVariant,
                     width: 0.88,
                   ),
                 ),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(widget.borderRadius),
                   borderSide: BorderSide(
-                    color: AppColors.borderLine,
+                    color: Theme.of(context).colorScheme.outlineVariant,
                     width: 0.88,
                   ),
                 ),
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(widget.borderRadius),
                   borderSide: BorderSide(
-                    color: AppColors.borderLine,
+                    color: Theme.of(context).colorScheme.outlineVariant,
                     width: 0.88,
                   ),
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(widget.borderRadius),
                   borderSide: BorderSide(
-                    color: AppColors.borderLine,
+                    color: Theme.of(context).colorScheme.outlineVariant,
                     width: 0.88,
                   ),
                 ),

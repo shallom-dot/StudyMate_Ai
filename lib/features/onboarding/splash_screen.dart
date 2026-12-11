@@ -7,6 +7,7 @@ import 'package:studymate_ai/config/utils/colors.dart';
 import 'package:studymate_ai/features/general_widgets/arc_painter.dart';
 import 'package:studymate_ai/features/general_widgets/twinkle_star.dart';
 import 'package:studymate_ai/gen/assets.gen.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -37,8 +38,11 @@ class _SplashScreenState extends State<SplashScreen>
 
     Future.delayed(const Duration(seconds: 3), () {
       if (!mounted) return;
+      final user = FirebaseAuth.instance.currentUser;
 
-      context.pushNamed(AppRouter.onboarding);
+      context.pushReplacementNamed(
+        user != null ? AppRouter.home : AppRouter.onboarding,
+      );
     });
   }
 
@@ -158,7 +162,7 @@ class _SplashScreenState extends State<SplashScreen>
                         Text(
                           "StudyMate AI",
                           style: context.textTheme.s40w600.copyWith(
-                            color: AppColors.lightgrey,
+                            color: Theme.of(context).colorScheme.surfaceContainerHighest,
                           ),
                         ),
 
@@ -166,8 +170,8 @@ class _SplashScreenState extends State<SplashScreen>
 
                         Text(
                           "Your AI Study Companion",
-                           style: context.textTheme.s20w400.copyWith(
-                            color: AppColors.lightgrey,
+                          style: context.textTheme.s20w400.copyWith(
+                            color: Theme.of(context).colorScheme.surfaceContainerHighest,
                           ),
                         ),
                       ],

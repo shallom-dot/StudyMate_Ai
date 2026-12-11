@@ -2,6 +2,8 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:studymate_ai/config/utils/enums.dart';
 import 'package:studymate_ai/config/utils/validators.dart';
+import 'package:studymate_ai/features/dashboard/Library/providers/recent_notes_provider.dart';
+import 'package:studymate_ai/features/dashboard/profile/providers/app_settings_provider.dart';
 import 'package:studymate_ai/features/dashboard/home/data/upload_service.dart';
 import 'package:studymate_ai/features/dashboard/home/presentation/models/upload_status_model.dart';
 
@@ -41,7 +43,7 @@ class UploadNotifier extends Notifier<UploadStatus> {
 
     if (!UploadValidator.isValidSize(file)) {
       state = state.copyWith(
-        errorMessage: "Maximum file size is 50MB.",
+        errorMessage: "Maximum file size is 14MB.",
       );
       return;
     }
@@ -67,6 +69,21 @@ class UploadNotifier extends Notifier<UploadStatus> {
       state = state.copyWith(
         progress: progress,
       );
+    }
+
+    final uploadedFile = state.file!;
+    await ref.read(appSettingsProvider.notifier).load();
+    final autoSave = ref.read(appSettingsProvider).autoSaveNotes;
+    if (autoSave) {
+      try {
+        await ref.read(recentNotesProvider.notifier).addUploadedFile(uploadedFile);
+      } catch (_) {
+        state = state.copyWith(
+          state: UploadState.selected,
+          errorMessage: 'Could not save this note on your device. Please try again.',
+        );
+        return;
+      }
     }
 
     state = state.copyWith(

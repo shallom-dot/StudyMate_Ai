@@ -14,10 +14,16 @@ import 'package:studymate_ai/features/dashboard/ai/presentations/pages/review_an
 import 'package:studymate_ai/features/dashboard/ai/presentations/pages/summary_screen.dart';
 import 'package:studymate_ai/features/dashboard/bottomNav/main_screen.dart';
 import 'package:studymate_ai/features/dashboard/home/presentation/pages/upload_lecture_note.dart';
-import 'package:studymate_ai/features/dashboard/profile/profile.dart';
+import 'package:studymate_ai/features/dashboard/profile/presentation/pages/about_us.dart';
+import 'package:studymate_ai/features/dashboard/profile/presentation/pages/help_screen.dart';
+import 'package:studymate_ai/features/dashboard/profile/presentation/pages/profile.dart';
+import 'package:studymate_ai/features/dashboard/profile/presentation/pages/settings.dart';
+import 'package:studymate_ai/features/dashboard/profile/presentation/pages/study_reminder.dart';
+import 'package:studymate_ai/features/login/reset_password.dart';
 import 'package:studymate_ai/features/login/login.dart';
 import 'package:studymate_ai/features/onboarding/onboarding.dart';
 import 'package:studymate_ai/features/onboarding/splash_screen.dart';
+import 'package:studymate_ai/features/signup/pages/signup.dart';
 
 class AppRouter {
   static const String onboarding = '/onboarding';
@@ -33,6 +39,12 @@ class AppRouter {
   static const String quizResult = '/quizResult';
   static const reviewAnswers = "/reviewAnswers";
   static const aiScreen = "/aiScreen";
+  static const String setting = '/setting';
+  static const String reminders = '/reminders';
+  static const String help = '/help';
+  static const String aboutUs = '/aboutUs';
+  static const String signUp = '/signUp';
+  static const String resetPassword = '/resetPassword';
 
   static final Map<String, Widget Function(BuildContext)> routes = {
     onboarding: (context) => const Onboarding(),
@@ -49,18 +61,15 @@ class AppRouter {
     summaryScreen: (context) {
       final args =
           ModalRoute.of(context)!.settings.arguments as SummaryScreenArgs;
-
       return SummaryScreen(file: args.file, summary: args.summary);
     },
     quizScreen: (context) {
       final args = ModalRoute.of(context)!.settings.arguments as QuizScreenArgs;
-
       return QuizScreen(file: args.file, quiz: args.quiz);
     },
     quizResult: (context) {
       final args =
           ModalRoute.of(context)!.settings.arguments as QuizResultScreenArgs;
-
       return QuizResultScreen(
         file: args.file,
         quiz: args.quiz,
@@ -71,23 +80,21 @@ class AppRouter {
     reviewAnswers: (context) {
       final args =
           ModalRoute.of(context)!.settings.arguments as ReviewAnswersArgs;
-
       return ReviewAnswersScreen(
         file: args.file,
-
         quiz: args.quiz,
-
         userAnswers: args.userAnswers,
       );
     },
     aiScreen: (context) {
-  final args =
-      ModalRoute.of(context)!.settings.arguments
-          as ChatScreenArgs;
-
-  return AIScreen(
-    file: args.file,
-  );
-},
+      final args = ModalRoute.of(context)!.settings.arguments as ChatScreenArgs;
+      return AIScreen(file: args.file, summary: args.summary);
+    },
+    setting: (context) => SettingsScreen(),
+    reminders: (context) => StudyRemindersScreen(),
+    help: (context) => HelpScreen(),
+    aboutUs: (context) => AboutStudyMateScreen(),
+    signUp: (context) => SignUpScreen(),
+    resetPassword: (context) => const ResetPasswordScreen(),
   };
 }

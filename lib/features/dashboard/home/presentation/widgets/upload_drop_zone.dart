@@ -82,10 +82,10 @@ class UploadDropZone extends StatelessWidget {
         16.verticalSpace,
 
         Text(
-          "PDF • DOCX • PPTX • TXT • MD • Max 50 MB",
+          "PDF • DOCX • PPTX • TXT • MD • Max 14 MB",
           textAlign: TextAlign.center,
           style: context.textTheme.s12w500.copyWith(
-            color: AppColors.secondaryText,
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
           ),
         ),
       ],
@@ -132,7 +132,7 @@ class UploadDropZone extends StatelessWidget {
           "We'll securely upload your lecture note and prepare it for AI-powered summaries, flashcards, quizzes, and chat.",
           textAlign: TextAlign.center,
           style: context.textTheme.s14w400.copyWith(
-            color: AppColors.secondaryText,
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
             height: 1.5,
           ),
         ),
@@ -145,7 +145,7 @@ class UploadDropZone extends StatelessWidget {
               child: AppButton(
                 text: "Cancel",
                 onPressed: onRemove,
-                backgroundColor: AppColors.white,
+                backgroundColor: Theme.of(context).scaffoldBackgroundColor,
                 foregroundColor: AppColors.primary,
                 borderColor: AppColors.primary,
               ),
@@ -178,7 +178,7 @@ class UploadDropZone extends StatelessWidget {
 
         SizedBox(height: 16.h),
 
-        Text("Uploading...", style: TextStyle(color: AppColors.secondaryText)),
+        Text("Uploading...", style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant)),
       ],
     );
   }

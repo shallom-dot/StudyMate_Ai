@@ -24,7 +24,7 @@ class AppCustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      backgroundColor: AppColors.white,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       elevation: 0,
       scrolledUnderElevation: 0,
       centerTitle: true,
@@ -36,7 +36,7 @@ class AppCustomAppBar extends StatelessWidget implements PreferredSizeWidget {
             icon:  Icon(
               size: 20.h,
               Icons.arrow_back_ios_new_rounded,
-              color: AppColors.primaryText,
+              color: Theme.of(context).colorScheme.onSurface,
             ),
           )
           : null,

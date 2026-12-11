@@ -23,7 +23,7 @@ class UploadFeaturesSection extends StatelessWidget {
           Text(
             "Upload once and let StudyMate help you learn smarter.",
             style: context.textTheme.s14w400.copyWith(
-              color: AppColors.primaryText,
+              color: Theme.of(context).colorScheme.onSurface,
             ),
           ),
       
@@ -87,7 +87,7 @@ class _FeatureCard extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(14.r),
         border: Border.all(
           width: 0.55,

@@ -1,14 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import 'package:studymate_ai/config/extensions/texttheme_extension.dart';
 import 'package:studymate_ai/config/utils/colors.dart';
+import 'package:studymate_ai/features/general_widgets/markdown_text.dart';
 
 class AiMessageBubble extends StatelessWidget {
-  const AiMessageBubble({
-    super.key,
-    required this.message,
-  });
+  const AiMessageBubble({super.key, required this.message});
 
   final String message;
 
@@ -32,21 +29,17 @@ class AiMessageBubble extends StatelessWidget {
               size: 20.sp,
             ),
           ),
-
           SizedBox(width: 12.w),
-
           Expanded(
             child: Container(
               padding: EdgeInsets.all(16.w),
               decoration: BoxDecoration(
-                color: AppColors.background,
+                color: Theme.of(context).colorScheme.surfaceContainerHighest,
                 borderRadius: BorderRadius.circular(18.r),
               ),
-              child: Text(
-                message,
-                style: context.textTheme.s15w400.copyWith(
-                  height: 1.7,
-                ),
+              child: MarkdownText(
+                data: message,
+                style: context.textTheme.s15w400.copyWith(height: 1.7),
               ),
             ),
           ),

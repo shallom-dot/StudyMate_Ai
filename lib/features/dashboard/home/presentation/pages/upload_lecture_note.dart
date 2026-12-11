@@ -28,7 +28,7 @@ class UploadLectureNote extends ConsumerWidget {
     });
 
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: const AppCustomAppBar(title: "Upload Lecture Note"),
       body: SafeArea(
         child: SingleChildScrollView(

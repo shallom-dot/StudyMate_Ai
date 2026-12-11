@@ -1,11 +1,8 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:studymate_ai/features/dashboard/ai/presentations/models/note_analysis_model.dart';
 
-// import 'package:flutter_riverpod/flutter_riverpod.dart';
-// import 'package:studymate_ai/features/dashboard/ai/presentations/models/quiz_model.dart';
-// import 'quiz_state.dart';
+final noteAnalysisProvider = StateProvider<NoteAnalysisModel?>((ref) => null);
 
-// final quizProvider = StateNotifierProvider.autoDispose
-//     .family<QuizNotifier, QuizState, QuizModel>(
-//   (ref, quiz) {
-//     return QuizNotifier(quiz);
-//   },
-// );
+final studyMaterialsLoadingProvider = StateProvider<bool>((ref) => false);
+
+final studyMaterialsErrorProvider = StateProvider<String?>((ref) => null);

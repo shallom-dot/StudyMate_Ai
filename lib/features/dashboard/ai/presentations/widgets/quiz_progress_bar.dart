@@ -25,7 +25,7 @@ class QuizProgressBar extends StatelessWidget {
           return LinearProgressIndicator(
             value: value,
             minHeight: 8.h,
-            backgroundColor: AppColors.border,
+            backgroundColor: Theme.of(context).colorScheme.outlineVariant,
             valueColor: const AlwaysStoppedAnimation(
               AppColors.primary,
             ),

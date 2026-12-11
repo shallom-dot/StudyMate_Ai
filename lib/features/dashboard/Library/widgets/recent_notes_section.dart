@@ -11,10 +11,16 @@ class RecentNotesSection extends StatelessWidget {
     super.key,
     required this.notes,
     this.onSeeAll,
+    this.onNoteTap,
+    this.title = 'Recent Notes',
+    this.emptyMessage = 'Your uploaded notes will appear here.',
   });
 
   final List<RecentNoteModel> notes;
   final VoidCallback? onSeeAll;
+  final ValueChanged<RecentNoteModel>? onNoteTap;
+  final String title;
+  final String emptyMessage;
 
   @override
   Widget build(BuildContext context) {
@@ -26,9 +32,9 @@ class RecentNotesSection extends StatelessWidget {
           children: [
 
             Text(
-              "Recent Notes",
+              title,
               style: context.textTheme.s16w700.copyWith(
-                color: AppColors.lightBlack,
+                color: Theme.of(context).colorScheme.onSurface,
               ),
             ),
 
@@ -48,12 +54,26 @@ class RecentNotesSection extends StatelessWidget {
 
         16.verticalSpace,
 
-        ...notes.map(
-          (note) => Padding(
-            padding: EdgeInsets.only(bottom: 12.h),
-            child: RecentNoteCard(note: note),
+        if (notes.isEmpty)
+          Padding(
+            padding: EdgeInsets.symmetric(vertical: 16.h),
+            child: Text(
+              emptyMessage,
+              style: context.textTheme.s14w400.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
+            ),
+          )
+        else
+          ...notes.map(
+            (note) => Padding(
+              padding: EdgeInsets.only(bottom: 12.h),
+              child: RecentNoteCard(
+                note: note,
+                onTap: () => onNoteTap?.call(note),
+              ),
+            ),
           ),
-        ),
       ],
     );
   }

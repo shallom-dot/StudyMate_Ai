@@ -43,7 +43,7 @@ class _OnboardingState extends State<Onboarding> {
                     Text(
                       'Your Personal \nAI Study Assistant',
                       style: context.textTheme.s30w600.copyWith(
-                        color: AppColors.lightBlack,
+                        color: Theme.of(context).colorScheme.onSurface,
                         letterSpacing: 0,
                         height: 1.5,
                       ),
@@ -55,7 +55,7 @@ class _OnboardingState extends State<Onboarding> {
                       child: Text(
                         'Upload your notes, get summaries, generate quizzes and ask anything about your lectures.',
                         style: context.textTheme.s18w500.copyWith(
-                          color: AppColors.primaryText,
+                          color: Theme.of(context).colorScheme.onSurface,
                           height: 1.5,
                         ),
                       ),

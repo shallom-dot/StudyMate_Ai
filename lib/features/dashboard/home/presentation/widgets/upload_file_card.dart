@@ -38,10 +38,10 @@ class UploadFileCard extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(16.w),
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(14.r),
         border: Border.all(
-          color: AppColors.grey,
+          color: Theme.of(context).colorScheme.onSurfaceVariant,
         ),
       ),
       child: Column(
@@ -71,7 +71,7 @@ class UploadFileCard extends StatelessWidget {
                     Text(
                       fileSize,
                       style: context.textTheme.s13w400.copyWith(
-                        color: AppColors.secondaryText,
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
                       ),
                     ),
                   ],

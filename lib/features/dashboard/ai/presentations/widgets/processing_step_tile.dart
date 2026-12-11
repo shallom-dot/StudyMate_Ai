@@ -34,7 +34,10 @@ class ProcessingStepTile extends StatelessWidget {
     } else {
       leading = CircleAvatar(
         radius: 12.r,
-        backgroundColor: AppColors.grey.withValues(alpha: .3),
+        backgroundColor: Theme.of(context)
+            .colorScheme
+            .onSurfaceVariant
+            .withValues(alpha: .3),
       );
     }
 
@@ -57,7 +60,7 @@ class ProcessingStepTile extends StatelessWidget {
                 Text(
                   step.description,
                   style: context.textTheme.s12w400.copyWith(
-                    color: AppColors.primaryText,
+                    color: Theme.of(context).colorScheme.onSurface,
                     height: 1.5,
                     letterSpacing: 0
                   ),

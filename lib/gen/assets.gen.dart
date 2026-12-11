@@ -14,6 +14,22 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart' as _svg;
 import 'package:vector_graphics/vector_graphics.dart' as _vg;
 
+class $AssetsAudioGen {
+  const $AssetsAudioGen();
+
+  /// File path: assets/audio/complete.mp3
+  String get complete => 'assets/audio/complete.mp3';
+
+  /// File path: assets/audio/correct.mp3
+  String get correct => 'assets/audio/correct.mp3';
+
+  /// File path: assets/audio/wrong.mp3
+  String get wrong => 'assets/audio/wrong.mp3';
+
+  /// List of all assets
+  List<String> get values => [complete, correct, wrong];
+}
+
 class $AssetsFontsGen {
   const $AssetsFontsGen();
 
@@ -128,6 +144,9 @@ class $AssetsSvgsGen {
   /// File path: assets/svgs/greylock.svg
   SvgGenImage get greylock => const SvgGenImage('assets/svgs/greylock.svg');
 
+  /// File path: assets/svgs/help.svg
+  SvgGenImage get help => const SvgGenImage('assets/svgs/help.svg');
+
   /// File path: assets/svgs/home.svg
   SvgGenImage get home => const SvgGenImage('assets/svgs/home.svg');
 
@@ -136,6 +155,9 @@ class $AssetsSvgsGen {
 
   /// File path: assets/svgs/lock (2).svg
   SvgGenImage get lock2 => const SvgGenImage('assets/svgs/lock (2).svg');
+
+  /// File path: assets/svgs/logout.svg
+  SvgGenImage get logout => const SvgGenImage('assets/svgs/logout.svg');
 
   /// File path: assets/svgs/notification.svg
   SvgGenImage get notification =>
@@ -147,8 +169,14 @@ class $AssetsSvgsGen {
   /// File path: assets/svgs/search.svg
   SvgGenImage get search => const SvgGenImage('assets/svgs/search.svg');
 
+  /// File path: assets/svgs/setting.svg
+  SvgGenImage get setting => const SvgGenImage('assets/svgs/setting.svg');
+
   /// File path: assets/svgs/sparkles.svg
   SvgGenImage get sparkles => const SvgGenImage('assets/svgs/sparkles.svg');
+
+  /// File path: assets/svgs/statement.svg
+  SvgGenImage get statement => const SvgGenImage('assets/svgs/statement.svg');
 
   /// File path: assets/svgs/whiteTick.svg
   SvgGenImage get whiteTick => const SvgGenImage('assets/svgs/whiteTick.svg');
@@ -161,13 +189,17 @@ class $AssetsSvgsGen {
     eyeSlash,
     googleLogo,
     greylock,
+    help,
     home,
     library,
     lock2,
+    logout,
     notification,
     person,
     search,
+    setting,
     sparkles,
+    statement,
     whiteTick,
   ];
 }
@@ -175,6 +207,7 @@ class $AssetsSvgsGen {
 class Assets {
   const Assets._();
 
+  static const $AssetsAudioGen audio = $AssetsAudioGen();
   static const $AssetsFontsGen fonts = $AssetsFontsGen();
   static const $AssetsImagesGen images = $AssetsImagesGen();
   static const $AssetsSvgsGen svgs = $AssetsSvgsGen();

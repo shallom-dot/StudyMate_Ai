@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:studymate_ai/config/extensions/texttheme_extension.dart';
 import 'package:studymate_ai/config/utils/colors.dart';
+import 'package:studymate_ai/features/general_widgets/markdown_text.dart';
 
 class QuizOptionTile extends StatelessWidget {
   const QuizOptionTile({
@@ -22,8 +23,8 @@ class QuizOptionTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Color border = AppColors.border;
-    Color bg = AppColors.white;
+    Color border = Theme.of(context).colorScheme.outlineVariant;
+    Color bg = Theme.of(context).colorScheme.surface;
     Color iconColor = Colors.transparent;
     IconData? icon;
 
@@ -61,8 +62,8 @@ class QuizOptionTile extends StatelessWidget {
           child: Row(
             children: [
               Expanded(
-                child: Text(
-                  text,
+                child: MarkdownText(
+                  data: text,
                   style: context.textTheme.s15w500,
                 ),
               ),

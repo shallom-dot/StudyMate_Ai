@@ -5,9 +5,7 @@ class UploadValidator {
 
   static const supportedExtensions = [
     'pdf',
-    'doc',
     'docx',
-    'ppt',
     'pptx',
     'txt',
     'md',
@@ -22,7 +20,7 @@ class UploadValidator {
 
   static bool isValidSize(
     PlatformFile file, {
-    int maxMb = 50,
+    int maxMb = 14,
   }) {
     return file.size <= maxMb * 1024 * 1024;
   }

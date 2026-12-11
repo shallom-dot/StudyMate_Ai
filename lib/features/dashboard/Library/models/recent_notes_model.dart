@@ -1,18 +1,14 @@
-import 'package:flutter/material.dart';
+import 'package:file_picker/file_picker.dart';
 
 class RecentNoteModel {
   const RecentNoteModel({
-    required this.title,
-    required this.date,
-    required this.icon,
-    this.onTap,
-    this.onMore,
+    required this.file,
+    required this.uploadedAt,
   });
 
-  final String title;
-  final String date;
-  final Widget icon;
+  final PlatformFile file;
+  final DateTime uploadedAt;
 
-  final VoidCallback? onTap;
-  final VoidCallback? onMore;
+  String get title => file.name;
+  String get extension => (file.extension ?? '').toLowerCase();
 }

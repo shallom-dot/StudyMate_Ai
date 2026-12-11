@@ -1,31 +1,77 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:studymate_ai/config/extensions/navigation_extension.dart';
 import 'package:studymate_ai/config/extensions/texttheme_extension.dart';
 import 'package:studymate_ai/config/router/router.dart';
 import 'package:studymate_ai/config/utils/colors.dart';
+import 'package:studymate_ai/features/dashboard/Library/providers/recent_notes_provider.dart';
 import 'package:studymate_ai/features/dashboard/Library/models/recent_notes_model.dart';
 import 'package:studymate_ai/features/dashboard/Library/widgets/recent_notes_section.dart';
 import 'package:studymate_ai/features/dashboard/home/presentation/widgets/upload_new_note.dart';
 import 'package:studymate_ai/features/general_widgets/app_svg_icon.dart';
 import 'package:studymate_ai/features/general_widgets/app_textfield.dart';
+import 'package:studymate_ai/features/services/providers/auth_providers.dart';
 import 'package:studymate_ai/gen/assets.gen.dart';
 
-class HomeScreen extends StatefulWidget {
+class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
 
   @override
-  State<HomeScreen> createState() => _HomeScreenState();
+  ConsumerState<HomeScreen> createState() => _HomeScreenState();
 }
 
-class _HomeScreenState extends State<HomeScreen> {
+class _HomeScreenState extends ConsumerState<HomeScreen> {
   final _searchController = TextEditingController();
-  // String _searchQuery = '';
+  String _searchQuery = '';
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        unawaited(ref.read(recentNotesProvider.notifier).load());
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _openNote(RecentNoteModel note) async {
+    try {
+      final file = await ref.read(recentNotesProvider.notifier).loadFile(note);
+      if (!mounted) return;
+      await context.pushNamed(AppRouter.processingScreen, arguments: file);
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Could not open this saved note.')),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
+    final user = ref.watch(authStateChangesProvider).value;
+    final fullName = user?.displayName?.trim() ?? '';
+    final firstName = fullName.isNotEmpty ? fullName.split(' ').first : 'there';
+    final recentNotes = ref.watch(recentNotesProvider);
+    final query = _searchQuery.trim().toLowerCase();
+    final matchingNotes = recentNotes.where((note) {
+      return note.title.toLowerCase().contains(query) ||
+          note.extension.contains(query);
+    }).toList();
+    final visibleNotes = query.isEmpty
+        ? recentNotes.take(3).toList()
+        : matchingNotes;
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
@@ -40,9 +86,9 @@ class _HomeScreenState extends State<HomeScreen> {
                     Row(
                       children: [
                         Text(
-                          'Hello, Roseline',
+                          'Hello, $firstName',
                           style: context.textTheme.s24w600.copyWith(
-                            color: AppColors.lightBlack,
+                            color: Theme.of(context).colorScheme.onSurface,
                             letterSpacing: 0,
                             height: 1.5,
                           ),
@@ -76,7 +122,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   child: Text(
                     'Ready to learn something new?',
                     style: context.textTheme.s14w400.copyWith(
-                      color: AppColors.primaryText,
+                      color: Theme.of(context).colorScheme.onSurface,
                       height: 1.5,
                     ),
                   ),
@@ -86,12 +132,23 @@ class _HomeScreenState extends State<HomeScreen> {
                   // padding:  Padding(padding: EdgeInsets.zero),
                   controller: _searchController,
                   hintText: 'Search notes...',
-                  backgroundColor: AppColors.white,
+                  onChange: (value) => setState(() => _searchQuery = value),
+                  backgroundColor: Theme.of(context).scaffoldBackgroundColor,
                   prefixIcon: Icon(
                     Icons.search,
-                    color: AppColors.borderLine,
+                    color: Theme.of(context).colorScheme.outlineVariant,
                     size: 20.w,
                   ),
+                  suffixIcon: query.isEmpty
+                      ? null
+                      : IconButton(
+                          tooltip: 'Clear search',
+                          onPressed: () {
+                            _searchController.clear();
+                            setState(() => _searchQuery = '');
+                          },
+                          icon: Icon(Icons.close, size: 18.w),
+                        ),
                 ),
                 UploadNoteCard(
                   onTap: () {
@@ -103,42 +160,13 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
                 16.verticalSpace,
                 RecentNotesSection(
-                  onSeeAll: () {},
-            
-                  notes: [
-                    RecentNoteModel(
-                      title: "Data Structures Lecture 3",
-                      date: "Today, 10:30 AM",
-                      icon: Assets.images.acrobat.image(),
-                    ),
-            
-                    RecentNoteModel(
-                      title: "OOP Concepts",
-                      date: "Yesterday",
-                      icon: Assets.images.doc.image()
-                    ),
-            
-                    RecentNoteModel(
-                      title: "Database Systems",
-                      date: "May 10, 2024",
-                      icon: Assets.images.powerPoint.image()
-                    ),
-                     RecentNoteModel(
-                      title: "Animations",
-                      date: "Yesterday",
-                      icon: Assets.images.word.image()
-                    ),
-                     RecentNoteModel(
-                      title: "Database Systems3",
-                      date: "May 10, 2024",
-                      icon: Assets.images.markdownIcon.image()
-                    ),
-                     RecentNoteModel(
-                      title: "JSON Concepts",
-                      date: "Yesterday",
-                      icon: Assets.images.text.image()
-                    ),
-                  ],
+                  notes: visibleNotes,
+                  title: query.isEmpty ? 'Recent Notes' : 'Search Results',
+                  emptyMessage: query.isEmpty
+                      ? 'Your uploaded notes will appear here.'
+                      : 'No uploaded notes match "$query".',
+                  onSeeAll: () => context.pushNamed(AppRouter.library),
+                  onNoteTap: _openNote,
                 ),
               ],
             ),

@@ -31,10 +31,10 @@ class UploadNoteCard extends StatelessWidget {
           vertical: 14.h,
         ),
         decoration: BoxDecoration(
-          color: AppColors.white,
+          color: Theme.of(context).colorScheme.surface,
           borderRadius: BorderRadius.circular(18.r),
           border: Border.all(
-            color: AppColors.borderLine,
+            color: Theme.of(context).colorScheme.outlineVariant,
             width: .8,
           ),
         ),
@@ -66,7 +66,7 @@ class UploadNoteCard extends StatelessWidget {
                   Text(
                     title,
                     style: context.textTheme.s15w700.copyWith(
-                      color: AppColors.lightBlack,
+                      color: Theme.of(context).colorScheme.onSurface,
                     ),
                   ),
 
@@ -75,7 +75,7 @@ class UploadNoteCard extends StatelessWidget {
                   Text(
                     subtitle,
                     style: context.textTheme.s12w400.copyWith(
-                      color: AppColors.grey,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
                   ),
                 ],

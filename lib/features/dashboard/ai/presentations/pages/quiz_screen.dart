@@ -1,5 +1,6 @@
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:studymate_ai/config/extensions/navigation_extension.dart';
 import 'package:studymate_ai/config/extensions/texttheme_extension.dart';
@@ -10,19 +11,21 @@ import 'package:studymate_ai/features/dashboard/ai/presentations/arguements/quiz
 import 'package:studymate_ai/features/dashboard/ai/presentations/models/quiz_model.dart';
 import 'package:studymate_ai/features/dashboard/ai/presentations/widgets/quiz_option_tile.dart';
 import 'package:studymate_ai/features/dashboard/ai/presentations/widgets/quiz_progress_bar.dart';
+import 'package:studymate_ai/features/dashboard/profile/providers/study_statistics_provider.dart';
 import 'package:studymate_ai/features/general_widgets/app_bar.dart';
+import 'package:studymate_ai/features/general_widgets/markdown_text.dart';
 
-class QuizScreen extends StatefulWidget {
+class QuizScreen extends ConsumerStatefulWidget {
   const QuizScreen({super.key, required this.file, required this.quiz});
 
   final PlatformFile file;
   final QuizModel quiz;
 
   @override
-  State<QuizScreen> createState() => _QuizScreenState();
+  ConsumerState<QuizScreen> createState() => _QuizScreenState();
 }
 
-class _QuizScreenState extends State<QuizScreen> {
+class _QuizScreenState extends ConsumerState<QuizScreen> {
   int currentQuestion = 0;
 
   int score = 0;
@@ -68,7 +71,7 @@ await QuizAudioService.correct();
 
     if (currentQuestion == widget.quiz.questions.length - 1) {
       await QuizAudioService.complete();
-      _finishQuiz();
+      await _finishQuiz();
     } else {
       setState(() {
         currentQuestion++;
@@ -80,7 +83,12 @@ await QuizAudioService.correct();
     }
   }
 
-  void _finishQuiz() {
+  Future<void> _finishQuiz() async {
+    await ref.read(studyStatisticsProvider.notifier).recordQuiz(
+          score: score,
+          questionCount: widget.quiz.questions.length,
+        );
+    if (!mounted) return;
     context.pushReplacementNamed(
       AppRouter.quizResult,
       arguments: QuizResultScreenArgs(
@@ -95,7 +103,7 @@ await QuizAudioService.correct();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
 
       appBar: AppCustomAppBar(title: widget.file.name.split('.').first),
 
@@ -121,7 +129,10 @@ await QuizAudioService.correct();
 
               32.verticalSpace,
 
-              Text(question.question, style: context.textTheme.s22w600),
+              MarkdownText(
+                data: question.question,
+                style: context.textTheme.s22w600,
+              ),
 
               28.verticalSpace,
               Expanded(
@@ -190,7 +201,7 @@ Center(
     style:
         context.textTheme.s14w400.copyWith(
       color:
-          AppColors.secondaryText,
+          Theme.of(context).colorScheme.onSurfaceVariant,
     ),
   ),
 ),
